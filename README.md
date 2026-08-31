@@ -13,24 +13,62 @@ Dieses Projekt ist Teil der **freeCodeCamp Zertifizierung für relationale Daten
 * **Kundenverwaltung:** Das Skript prüft anhand der Telefonnummer, ob ein Kunde bereits existiert. Neue Kunden werden automatisch mit Namen und Nummer registriert.
 * **Terminbuchung:** Erstellung eines verknüpften Datensatzes in der `appointments`-Tabelle, der Kunde, Dienstleistung und Zeit kombiniert.
 
-## Wie man das Projekt lokal ausführt
+## Lokale Installation & Nutzung
 
-Um dieses Projekt auf deinem eigenen Rechner zu testen, benötigst du eine installierte Version von PostgreSQL und ein Bash-Terminal.
+Um dieses Projekt auf deinem eigenen Rechner zu testen, benötigst du ein Terminal (Bash) und eine lokal installierte **PostgreSQL**-Datenbank.
 
-**1. Datenbank wiederherstellen:**
-Nutze die bereitgestellte `.sql`-Datei, um die Datenbankstruktur samt Basis-Dienstleistungen zu laden:
-\`\`\`bash
-psql -U postgres < salon.sql
-\`\`\`
+### 1. Repository klonen
+```bash
+git clone https://github.com/VanessaPoehl/fcc-salon-appointment-scheduler
+cd fcc-salon-appointment-scheduler
+```
 
-**2. Skript ausführbar machen:**
-Gib der Bash-Datei die nötigen Rechte, damit sie im Terminal ausgeführt werden kann:
-\`\`\`bash
+### 2. Datenbank wiederherstellen
+Nutze die bereitgestellte `.sql`-Datei, um die Datenbankstruktur samt Basis-Dienstleistungen zu laden.
+
+**Linux / macOS / Git Bash:**
+Im Idealfall hast du den Pfad zu PostgreSQL in deinen System-Umgebungsvariablen hinterlegt. Dann funktioniert dieser Standardbefehl:
+```bash
+psql -U postgres -f salon.sql
+```
+
+**Windows (PowerShell):**
+Falls `psql` nicht direkt gefunden wird, nutze den absoluten Pfad zur PostgreSQL-Installation (passe die Versionsnummer – z. B. 15, 16, 17 oder 18 – entsprechend an):
+```powershell
+& "C:\Program Files\PostgreSQL\<DEINE_VERSION>\bin\psql.exe" -U postgres -f salon.sql
+```
+
+### 3. Skript ausführbar machen und starten
+
+**Unter Linux / macOS / Git Bash:**
+```bash
 chmod +x salon.sh
-\`\`\`
-
-**3. Das Programm starten:**
-Führe das Skript aus und folge den Anweisungen auf dem Bildschirm, um einen Termin zu buchen!
-\`\`\`bash
 ./salon.sh
-\`\`\`
+```
+
+**Unter Windows (PowerShell):**
+```powershell
+bash salon.sh
+```
+
+---
+
+## Troubleshooting für lokale Setups (Windows)
+
+**1. "psql: command not found" im Skript**
+Da das Bash-Skript den globalen `psql`-Befehl nutzt, muss dein Terminal wissen, wo PostgreSQL installiert ist.
+*Lösung:* Füge den Pfad temporär zu deiner Terminal-Sitzung hinzu (passe die Versionsnummer an):
+```bash
+export PATH=$PATH:"/c/Program Files/PostgreSQL/18/bin"
+```
+
+**2. Das Skript fragt ununterbrochen nach dem Datenbank-Passwort**
+Wenn deine lokale PostgreSQL-Installation passwortgeschützt ist, blockiert `psql` das Skript, da es bei jeder Datenbankabfrage nach dem Passwort verlangt.
+*Lösung:* Speichere das Passwort temporär für deine aktuelle Terminal-Sitzung. Führe dazu (z. B. in der Git Bash) aus:
+```bash
+export PGPASSWORD="dein_passwort"
+```
+
+**3. Skript wirft Syntax-Fehler oder verhält sich merkwürdig (CRLF vs LF)**
+Windows verwendet standardmäßig `CRLF` für Zeilenumbrüche, während Bash-Skripte `LF` erwarten. 
+*Lösung:* Öffne die Datei `salon.sh` in deinem Code-Editor (z. B. VS Code), klicke unten rechts in der Statusleiste auf `CRLF` und ändere es zu **`LF`**. Speichere die Datei ab und starte das Skript erneut.

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Variable für den Datenbank-Zugriff vorbereiten
-PSQL="psql -X --username=freecodecamp --dbname=salon --tuples-only -c"
+PSQL="psql -X --username=postgres --dbname=salon --tuples-only -c"
 
 echo -e "\n~~~~~ MY SALON ~~~~~\n"
 echo -e "Welcome to My Salon, how can I help you?\n"

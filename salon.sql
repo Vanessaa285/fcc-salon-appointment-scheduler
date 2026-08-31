@@ -18,13 +18,13 @@ SET row_security = off;
 
 DROP DATABASE salon;
 --
--- Name: salon; Type: DATABASE; Schema: -; Owner: freecodecamp
+-- Name: salon; Type: DATABASE; Schema: -; Owner: postgres
 --
 
 CREATE DATABASE salon WITH TEMPLATE = template0 ENCODING = 'UTF8' LC_COLLATE = 'C.UTF-8' LC_CTYPE = 'C.UTF-8';
 
 
-ALTER DATABASE salon OWNER TO freecodecamp;
+ALTER DATABASE salon OWNER TO postgres;
 
 \connect salon
 
@@ -44,7 +44,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: appointments; Type: TABLE; Schema: public; Owner: freecodecamp
+-- Name: appointments; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.appointments (
@@ -55,10 +55,10 @@ CREATE TABLE public.appointments (
 );
 
 
-ALTER TABLE public.appointments OWNER TO freecodecamp;
+ALTER TABLE public.appointments OWNER TO postgres;
 
 --
--- Name: appointments_appointment_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+-- Name: appointments_appointment_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.appointments_appointment_id_seq
@@ -70,17 +70,17 @@ CREATE SEQUENCE public.appointments_appointment_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.appointments_appointment_id_seq OWNER TO freecodecamp;
+ALTER TABLE public.appointments_appointment_id_seq OWNER TO postgres;
 
 --
--- Name: appointments_appointment_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+-- Name: appointments_appointment_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.appointments_appointment_id_seq OWNED BY public.appointments.appointment_id;
 
 
 --
--- Name: customers; Type: TABLE; Schema: public; Owner: freecodecamp
+-- Name: customers; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.customers (
@@ -90,10 +90,10 @@ CREATE TABLE public.customers (
 );
 
 
-ALTER TABLE public.customers OWNER TO freecodecamp;
+ALTER TABLE public.customers OWNER TO postgres;
 
 --
--- Name: customers_customer_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+-- Name: customers_customer_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.customers_customer_id_seq
@@ -105,17 +105,17 @@ CREATE SEQUENCE public.customers_customer_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.customers_customer_id_seq OWNER TO freecodecamp;
+ALTER TABLE public.customers_customer_id_seq OWNER TO postgres;
 
 --
--- Name: customers_customer_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+-- Name: customers_customer_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.customers_customer_id_seq OWNED BY public.customers.customer_id;
 
 
 --
--- Name: services; Type: TABLE; Schema: public; Owner: freecodecamp
+-- Name: services; Type: TABLE; Schema: public; Owner: postgres
 --
 
 CREATE TABLE public.services (
@@ -124,10 +124,10 @@ CREATE TABLE public.services (
 );
 
 
-ALTER TABLE public.services OWNER TO freecodecamp;
+ALTER TABLE public.services OWNER TO postgres;
 
 --
--- Name: services_service_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+-- Name: services_service_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
 CREATE SEQUENCE public.services_service_id_seq
@@ -139,50 +139,50 @@ CREATE SEQUENCE public.services_service_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.services_service_id_seq OWNER TO freecodecamp;
+ALTER TABLE public.services_service_id_seq OWNER TO postgres;
 
 --
--- Name: services_service_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+-- Name: services_service_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
 ALTER SEQUENCE public.services_service_id_seq OWNED BY public.services.service_id;
 
 
 --
--- Name: appointments appointment_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointment_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.appointments ALTER COLUMN appointment_id SET DEFAULT nextval('public.appointments_appointment_id_seq'::regclass);
 
 
 --
--- Name: customers customer_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+-- Name: customers customer_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.customers ALTER COLUMN customer_id SET DEFAULT nextval('public.customers_customer_id_seq'::regclass);
 
 
 --
--- Name: services service_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+-- Name: services service_id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.services ALTER COLUMN service_id SET DEFAULT nextval('public.services_service_id_seq'::regclass);
 
 
 --
--- Data for Name: appointments; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+-- Data for Name: appointments; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 
 
 --
--- Data for Name: customers; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+-- Data for Name: customers; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 
 
 --
--- Data for Name: services; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+-- Data for Name: services; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 INSERT INTO public.services VALUES (1, 'haarschnitt');
@@ -191,28 +191,28 @@ INSERT INTO public.services VALUES (3, 'faerben');
 
 
 --
--- Name: appointments_appointment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+-- Name: appointments_appointment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.appointments_appointment_id_seq', 6, true);
 
 
 --
--- Name: customers_customer_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+-- Name: customers_customer_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.customers_customer_id_seq', 5, true);
 
 
 --
--- Name: services_service_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+-- Name: services_service_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
 SELECT pg_catalog.setval('public.services_service_id_seq', 3, true);
 
 
 --
--- Name: appointments appointments_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.appointments
@@ -220,7 +220,7 @@ ALTER TABLE ONLY public.appointments
 
 
 --
--- Name: customers customers_phone_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: customers customers_phone_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.customers
@@ -228,7 +228,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.customers
@@ -236,7 +236,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- Name: services services_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: services services_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.services
@@ -244,7 +244,7 @@ ALTER TABLE ONLY public.services
 
 
 --
--- Name: appointments appointments_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointments_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.appointments
@@ -252,7 +252,7 @@ ALTER TABLE ONLY public.appointments
 
 
 --
--- Name: appointments appointments_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointments_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.appointments
